@@ -244,6 +244,9 @@ public class BabyUtils {
   }
 
   public static boolean maturityScaleIsBaby(LivingEntity entity) {
+    if (entity == null || entity.getAttributes() == null) {
+      return false;
+    }
     var maturityScale = entity.getAttribute(BabyPotion.MATURITY_SCALE);
     if (maturityScale == null) {
       return false;
@@ -252,7 +255,14 @@ public class BabyUtils {
   }
 
   public static boolean maturityScaleIsChibi(LivingEntity entity) {
-    return entity.getAttribute(BabyPotion.MATURITY_SCALE).getValue() < -1.1f;
+    if (entity == null || entity.getAttributes() == null) {
+      return false;
+    }
+    var maturityScale = entity.getAttribute(BabyPotion.MATURITY_SCALE);
+    if (maturityScale == null) {
+      return false;
+    }
+    return maturityScale.getValue() < -1.1f;
   }
 
   public static void convertFrogToTadpole(Frog frog, AfterConversion<Tadpole> afterConversion) {
